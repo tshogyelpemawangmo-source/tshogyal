@@ -1,0 +1,365 @@
+
+/* ==========================================
+   ENOworld — ECO NOTES PAGE
+   Nature Learning Library Design
+========================================== */
+
+:root {
+    --forest: #173e32;
+    --deep: #102b24;
+    --leaf: #377c55;
+    --mint: #dceee1;
+    --cream: #f7f5eb;
+    --gold: #f2c86b;
+    --white: #ffffff;
+    --ink: #21372e;
+    --muted: #586b60;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--mint);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   COMPACT TOP NAVIGATION
+========================================== */
+
+.navbar {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 14px;
+    background: var(--deep);
+    border-bottom: 3px solid var(--gold);
+}
+
+.logo {
+    flex-shrink: 0;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+    flex-wrap: nowrap;
+    gap: 5px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.nav-links a {
+    flex-shrink: 0;
+    padding: 7px 11px;
+    background: #285642;
+    color: var(--white);
+    border: 1px solid #47745b;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--gold);
+    color: var(--deep);
+    border-color: var(--gold);
+}
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.page-hero {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 45px 5%;
+    color: var(--white);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(10, 37, 27, 0.92),
+            rgba(10, 37, 27, 0.35)
+        ),
+        url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2000&q=85")
+        center / cover;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.page-hero h1 {
+    margin: 10px 0;
+    font-size: clamp(48px, 7vw, 90px);
+    line-height: 1.1;
+}
+
+.page-hero p:last-child {
+    margin: 8px 0 0;
+    font-size: clamp(21px, 2.5vw, 30px);
+}
+
+/* ==========================================
+   NOTES SECTIONS
+========================================== */
+
+.section {
+    width: 100%;
+    padding: 35px 3%;
+    background: linear-gradient(
+        135deg,
+        var(--mint),
+        var(--cream)
+    );
+    border-bottom: 1px solid #c5ddcb;
+}
+
+.section:nth-of-type(even) {
+    background: #f7f5eb;
+}
+
+.section h2 {
+    margin: 0 0 24px;
+    padding-bottom: 12px;
+    color: var(--forest);
+    font-size: clamp(28px, 3.5vw, 42px);
+    line-height: 1.25;
+    border-bottom: 3px solid var(--gold);
+}
+
+/* ==========================================
+   EXPANDABLE NOTE BOXES
+========================================== */
+
+details {
+    margin: 10px 0;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid #c5ddcb;
+    border-left: 6px solid var(--leaf);
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(23, 62, 50, 0.06);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+details:hover {
+    border-left-color: var(--gold);
+    background: #fcfdf9;
+}
+
+/* Note heading */
+
+summary {
+    position: relative;
+    display: block;
+    padding: 17px 48px 17px 20px;
+    color: var(--forest);
+    font-size: 20px;
+    font-weight: 750;
+    cursor: pointer;
+    list-style: none;
+}
+
+/* Remove default browser marker */
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::marker {
+    content: "";
+}
+
+/* Custom arrow */
+
+summary::after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--leaf);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+details[open] summary::after {
+    content: "−";
+    color: var(--gold);
+}
+
+/* Expanded note content */
+
+details p {
+    margin: 0;
+    padding: 5px 22px 20px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.8;
+    border-top: 1px solid #e3eee5;
+}
+
+/* Open note styling */
+
+details[open] {
+    border-left-color: var(--gold);
+    background: #ffffff;
+}
+
+details[open] summary {
+    color: var(--leaf);
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+    width: 100%;
+    padding: 26px 15px;
+    text-align: center;
+    background: var(--deep);
+    color: var(--white);
+    border-top: 3px solid var(--gold);
+}
+
+.footer p {
+    margin: 0 0 8px;
+    font-weight: 700;
+}
+
+.footer a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .nav-links {
+        justify-content: flex-start;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+    body {
+        font-size: 17px;
+    }
+
+    .navbar {
+        padding: 7px 9px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-basis: 100%;
+        justify-content: flex-start;
+    }
+
+    .nav-links a {
+        padding: 7px 9px;
+        font-size: 13px;
+    }
+
+    .page-hero {
+        min-height: 250px;
+        padding: 25px 18px;
+    }
+
+    .section {
+        padding: 24px 12px;
+    }
+
+    .section h2 {
+        margin-bottom: 18px;
+        font-size: 27px;
+    }
+
+    summary {
+        padding: 15px 42px 15px 14px;
+        font-size: 17px;
+    }
+
+    summary::after {
+        right: 14px;
+        font-size: 24px;
+    }
+
+    details p {
+        padding: 5px 15px 17px;
+        font-size: 16px;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}

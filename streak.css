@@ -1,0 +1,65 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #e4f1e5;
+  color: #173e32;
+  font: 20px/1.7 Arial, sans-serif;
+}
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 2%;
+  background: #123c2e;
+}
+.logo { color: white; font-size: 22px; font-weight: bold; text-decoration: none; }
+.logo span { color: #e5c46b; }
+.nav-links, .nav-links ul, .nav-links ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-links a {
+  display: block;
+  padding: 7px 9px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 7px;
+}
+.nav-links a:hover, .nav-links a.active { background: #e5c46b; color: #123c2e; }
+.streak-hero, .hero {
+  padding: 55px 4%;
+  text-align: center;
+  color: white;
+  background: linear-gradient(#102b2470,#102b24bb),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1900&q=85") center/cover;
+}
+h1 { font-size: clamp(42px,6vw,76px); line-height: 1.1; }
+h2 { font-size: clamp(30px,4vw,46px); }
+section { padding: 32px 4%; }
+.month-grid, .streak-grid, .challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr));
+  gap: 16px;
+}
+.month-card, .streak-card, .challenge-card {
+  padding: 24px;
+  background: #fffdf4;
+  border-radius: 16px;
+  border-bottom: 5px solid #c6a447;
+}
+.progress-bar {
+  height: 18px;
+  border-radius: 20px;
+  background: #c8ddcb;
+  overflow: hidden;
+}
+.progress-fill { height: 100%; background: #377c55; }
+footer { background: #123c2e; color: white; padding: 20px; text-align: center; }
+@media(max-width:850px) { .navbar { flex-wrap: wrap; } }

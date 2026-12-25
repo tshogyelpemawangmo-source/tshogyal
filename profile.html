@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | ENOworld</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+<header class="navbar">
+    <a href="index.html" class="logo">🌍 ENO<span>world</span></a>
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="explore.html">Explore</a>
+        <a href="notes.html">Eco Notes</a>
+        <a href="game.html">Games</a>
+        <a href="streak.html">Streak</a>
+        <a href="opportunities.html">Opportunities</a>
+        <a class="active" href="profile.html">Profile</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+<main>
+<section class="page-hero">
+    <p class="eyebrow">PERSONAL ECO SPACE</p>
+    <h1>My Profile</h1>
+    <p>Design your eco explorer profile.</p>
+</section>
+<section class="section">
+    <form class="feature-card">
+        <label for="avatar">Profile Photo</label>
+        <input type="file" id="avatar" accept="image/*">
+        <label for="nickname">Display Name</label>
+        <input id="nickname" placeholder="Eco Explorer">
+        <label for="role">Choose Your Role</label>
+        <select id="role">
+            <option>Eco Explorer</option>
+            <option>Wildlife Guardian</option>
+            <option>Forest Keeper</option>
+            <option>Ocean Protector</option>
+            <option>Climate Learner</option>
+            <option>Eco Leader</option>
+        </select>
+        <label for="interest">Favorite Topic</label>
+        <select id="interest">
+            <option>Wildlife</option>
+            <option>Forests</option>
+            <option>Oceans</option>
+            <option>Climate</option>
+            <option>Recycling</option>
+            <option>Renewable Energy</option>
+        </select>
+        <label for="bio">My Eco Message</label>
+        <textarea id="bio" rows="4" placeholder="What matters to you?"></textarea>
+        <button class="btn" type="reset">Clear Profile</button>
+    </form>
+    <h2>My Quick Links</h2>
+    <div class="card-grid">
+        <article class="feature-card"><h3>🌱 Monthly Tracker</h3><a class="btn" href="streak.html">Open</a></article>
+        <article class="feature-card"><h3>📚 Learning Library</h3><a class="btn" href="notes.html">Open</a></article>
+        <article class="feature-card"><h3>🎮 Eco Arcade</h3><a class="btn" href="games.html">Open</a></article>
+    </div>
+</section>
+</main>
+<footer class="footer">
+    <p>🌍 ENOworld · Learn, Explore, Act</p>
+    <a href="contact.html">Contact & Credits</a>
+</footer>
+</body>
+</html>

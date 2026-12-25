@@ -1,0 +1,1245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Arcade | ENOworld</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">🌍 ENO<span>world</span></a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="explore.html">Explore</a>
+        <a href="game.html" class="active">Games</a>
+        <a href="opportunities.html">Opportunities</a>
+        <a href="notes.html">Eco Notes</a>
+        <a href="streak.html">Streak</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">🌿 WELCOME TO THE ECO ARCADE</span>
+        <h1>Play for the planet.<br><span>Learn for the future.</span></h1>
+        <p>
+            Ready to become an eco champion? Explore fun challenges,
+            test your knowledge and discover how small actions can
+            make a big difference.
+        </p>
+
+        <a href="#games" class="main-button">Explore Games ↓</a>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+        <div class="planet">🌎</div>
+        <div class="floating leaf leaf-one">🍃</div>
+        <div class="floating leaf leaf-two">🌱</div>
+        <div class="floating leaf leaf-three">🌼</div>
+        <div class="hero-sticker">ECO<br>HERO!</div>
+    </div>
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+    <div class="stat-card">
+        <span>🎮</span>
+        <div>
+            <strong>12</strong>
+            <small>Mini Games</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <span>🌱</span>
+        <div>
+            <strong>6</strong>
+            <small>Eco Topics</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <span>⭐</span>
+        <div>
+            <strong id="totalScore">0</strong>
+            <small>Points Earned</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <span>🏆</span>
+        <div>
+            <strong id="gamesPlayed">0</strong>
+            <small>Games Played</small>
+        </div>
+    </div>
+</section>
+
+<main>
+
+    <!-- INTRO -->
+
+    <section class="section-heading" id="games">
+        <div>
+            <span class="eyebrow green">YOUR ECO ADVENTURE STARTS HERE</span>
+            <h2>Choose your <span>challenge!</span></h2>
+            <p>Pick a game, earn points and level up your planet knowledge.</p>
+        </div>
+    </section>
+
+    <!-- SEARCH -->
+
+    <div class="game-tools">
+        <div class="search-box">
+            <span>🔎</span>
+            <input type="search" id="gameSearch"
+                placeholder="Search for a game...">
+        </div>
+
+        <div class="filters">
+            <button class="filter active" data-filter="all">All Games</button>
+            <button class="filter" data-filter="quiz">🧠 Quizzes</button>
+            <button class="filter" data-filter="nature">🌿 Nature</button>
+            <button class="filter" data-filter="challenge">⚡ Challenges</button>
+            <button class="filter" data-filter="puzzle">🧩 Puzzles</button>
+        </div>
+    </div>
+
+    <!-- GAME CARDS -->
+
+    <section class="game-grid" id="gameGrid">
+
+        <article class="game-card" data-category="quiz"
+            data-name="eco quiz environment">
+            <div class="card-image image-green">
+                <span class="game-emoji">🌱</span>
+                <span class="card-number">01</span>
+                <span class="card-tag">POPULAR</span>
+            </div>
+            <div class="card-body">
+                <span class="category">🧠 KNOWLEDGE</span>
+                <h3>Eco Quiz</h3>
+                <p>How much do you know about our planet? Answer questions and test your eco knowledge.</p>
+                <div class="card-bottom">
+                    <span>⭐ 10 points per answer</span>
+                    <button class="play-button" data-game="eco">Play Now →</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="game-card" data-category="challenge"
+            data-name="waste sorting recycling rubbish">
+            <div class="card-image image-orange">
+                <span class="game-emoji">♻️</span>
+                <span class="card-number">02</span>
+            </div>
+            <div class="card-body">
+                <span class="category">♻️ RECYCLING</span>
+                <h3>Waste Sorting</h3>
+                <p>Can you sort rubbish into the correct bins? Become a recycling superstar!</p>
+                <div class="card-bottom">
+                    <span>⭐ 10 points per item</span>
+                    <button class="play-button" data-game="waste">Play Now →</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="game-card" data-category="nature"
+            data-name="wildlife explorer animals biodiversity">
+            <div class="card-image image-blue">
+                <span class="game-emoji">🐼</span>
+                <span class="card-number">03</span>
+            </div>
+            <div class="card-body">
+                <span class="category">🐾 WILDLIFE</span>
+                <h3>Wildlife Explorer</h3>
+                <p>Discover fascinating animals, habitats and the importance of biodiversity.</p>
+                <div class="card-bottom">
+                    <span>⭐ 10 points per answer</span>
+                    <button class="play-button" data-game="wildlife">Play Now →</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="game-card" data-category="quiz"
+            data-name="climate change global warming">
+            <div class="card-image image-yellow">
+                <span class="game-emoji">🌍</span>
+                <span class="card-number">04</span>
+            </div>
+            <div class="card-body">
+                <span class="category">🌡️ CLIMATE</span>
+                <h3>Climate Challenge</h3>
+                <p>Learn about climate change, greenhouse gases and solutions for a healthier Earth.</p>
+                <div class="card-bottom">
+                    <span>⭐ 10 points per answer</span>
+                    <button class="play-button" data-game="climate">Play Now →</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="game-card" data-category="challenge"
+            data-name="save water water conservation">
+            <div class="card-image image-blue">
+                <span class="game-emoji">💧</span>
+                <span class="card-number">05</span>
+            </div>
+            <div class="card-body">
+                <span class="category">💦 WATER</span>
+                <h3>Save the Water</h3>
+                <p>Make smart everyday choices and learn how to protect our precious water.</p>
+                <div class="card-bottom">
+                    <span>⭐ 10 points per choice</span>
+                    <button class="play-button" data-game="water">Play Now →</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="game-card" data-category="nature"
+            data-name="tree guardian forest trees">
+            <div class="card-image image-green">
+                <span class="game-emoji">🌳</span>
+                <span class="card-number">06</span>
+            </div>
+            <div class="card-body">
+                <span class="category">🌲 FORESTS</span>
+                <h3>Tree Guardian</h3>
+                <p>Protect a young tree by making the right decisions as it grows.</p>
+                <div class="card-bottom">
+                    <span>⭐ 10 points per choice</span>
+                    <button class="play-button" data-game="tree">Play Now →</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="game-card" data-category="nature"
+            data-name="pollinator match bees butterflies flowers">
+            <div class="card-image image-pink">
+                <span class="game-emoji">🐝</span>
+                <span class="card-number">07</span>
+            </div>
+            <div class="card-body">
+                <span class="category">🌸 POLLINATORS</span>
+                <h3>Pollinator Match</h3>
+                <p>Match pollinators with the plants and flowers they help.</p>
+                <div class="card-bottom">
+                    <span>⭐ 10 points per match</span>
+                    <button class="play-button" data-game="pollinator">Play Now →</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="game-card" data-category="puzzle"
+            data-name="eco word scramble vocabulary">
+            <div class="card-image image-purple">
+                <span class="game-emoji">🔤</span>
+                <span class="card-number">08</span>
+            </div>
+            <div class="card-body">
+                <span class="category">🧩 WORD PUZZLE</span>
+                <h3>Eco Word Scramble</h3>
+                <p>Unscramble environmental words and discover new eco vocabulary.</p>
+                <div class="card-bottom">
+                    <span>⭐ 15 points per word</span>
+                    <button class="play-button" data-game="words">Play Now →</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="game-card" data-category="puzzle"
+            data-name="renewable energy solar wind match">
+            <div class="card-image image-yellow">
+                <span class="game-emoji">⚡</span>
+                <span class="card-number">09</span>
+            </div>
+            <div class="card-body">
+                <span class="category">🔋 ENERGY</span>
+                <h3>Energy Match</h3>
+                <p>Match renewable energy sources with the way they produce electricity.</p>
+                <div class="card-bottom">
+                    <span>⭐ 10 points per match</span>
+                    <button class="play-button" data-game="energy">Play Now →</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="game-card" data-category="puzzle"
+            data-name="memory match nature cards">
+            <div class="card-image image-pink">
+                <span class="game-emoji">🧠</span>
+                <span class="card-number">10</span>
+            </div>
+            <div class="card-body">
+                <span class="category">🎴 MEMORY</span>
+                <h3>Nature Memory</h3>
+                <p>Flip the cards, remember the pictures and find all matching pairs.</p>
+                <div class="card-bottom">
+                    <span>⭐ 10 points per pair</span>
+                    <button class="play-button" data-game="memory">Play Now →</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="game-card" data-category="challenge"
+            data-name="green city sustainable city">
+            <div class="card-image image-green">
+                <span class="game-emoji">🏡</span>
+                <span class="card-number">11</span>
+            </div>
+            <div class="card-body">
+                <span class="category">🏙️ SUSTAINABILITY</span>
+                <h3>Build a Green City</h3>
+                <p>Make choices about transport, energy and green spaces to build a better city.</p>
+                <div class="card-bottom">
+                    <span>⭐ 10 points per choice</span>
+                    <button class="play-button" data-game="city">Play Now →</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="game-card" data-category="challenge"
+            data-name="ocean protector marine pollution">
+            <div class="card-image image-blue">
+                <span class="game-emoji">🌊</span>
+                <span class="card-number">12</span>
+            </div>
+            <div class="card-body">
+                <span class="category">🐬 OCEANS</span>
+                <h3>Ocean Protector</h3>
+                <p>Help protect marine life by making better choices for our oceans.</p>
+                <div class="card-bottom">
+                    <span>⭐ 10 points per item</span>
+                    <button class="play-button" data-game="ocean">Play Now →</button>
+                </div>
+            </div>
+        </article>
+
+    </section>
+
+    <div class="empty-state" id="emptyState">
+        <span>🔍</span>
+        <h3>No games found!</h3>
+        <p>Try another search or category.</p>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+
+    <section class="achievement-section">
+        <div>
+            <span class="eyebrow green">YOUR PROGRESS</span>
+            <h2>Little wins, <span>big impact!</span></h2>
+            <p>Every game is a chance to learn something new.</p>
+        </div>
+
+        <div class="achievement-box">
+            <div class="achievement-icon">🏅</div>
+            <div>
+                <h3>Eco Explorer</h3>
+                <p>Play games, collect points and keep learning.</p>
+            </div>
+            <strong id="rank">Beginner</strong>
+        </div>
+    </section>
+
+</main>
+
+<!-- GAME MODAL -->
+
+<div class="modal" id="gameModal" aria-hidden="true">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow green">ENOworld ARCADE</span>
+                <h2 id="modalTitle">Game title</h2>
+            </div>
+            <button class="close-button" id="closeModal"
+                aria-label="Close game">✕</button>
+        </div>
+
+        <div class="game-progress">
+            <div class="progress-info">
+                <span id="questionCount">Ready to play</span>
+                <span id="gameScore">⭐ 0</span>
+            </div>
+            <div class="progress-track">
+                <div id="progressFill"></div>
+            </div>
+        </div>
+
+        <div id="gameContent" class="game-content"></div>
+
+        <div id="gameResult" class="game-result" hidden>
+            <div class="result-emoji">🏆</div>
+            <h2>Challenge complete!</h2>
+            <p id="resultText"></p>
+            <button id="playAgain" class="main-button">Play Again ↻</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <h2>🌍 ENOworld</h2>
+    <p>Empowering young minds. Protecting our planet.</p>
+    <p class="footer-small">Learn today. Lead tomorrow. 💚</p>
+    <a href="index.html">Back to Home ↑</a>
+</footer>
+
+<script>
+/* ==========================================
+   ENOWORLD ECO ARCADE GAME ENGINE
+========================================== */
+
+const $ = id => document.getElementById(id);
+
+let totalScore = Number(localStorage.getItem("enoGameScore")) || 0;
+let gamesPlayed = Number(localStorage.getItem("enoGamesPlayed")) || 0;
+
+let currentGame = "";
+let points = 0;
+let round = 0;
+let gameData = [];
+let firstCard = null;
+let locked = false;
+let matched = 0;
+
+function updateStats() {
+    $("totalScore").textContent = totalScore;
+    $("gamesPlayed").textContent = gamesPlayed;
+
+    let rank = "Beginner";
+    if (totalScore >= 100) rank = "Eco Learner";
+    if (totalScore >= 250) rank = "Nature Hero";
+    if (totalScore >= 500) rank = "Planet Champion";
+
+    $("rank").textContent = rank;
+
+    localStorage.setItem("enoGameScore", totalScore);
+    localStorage.setItem("enoGamesPlayed", gamesPlayed);
+}
+
+updateStats();
+
+/* GAME DATA */
+
+const quizzes = {
+    eco: {
+        title: "🌱 Eco Quiz",
+        questions: [
+            {
+                q: "Which gas do plants absorb from the atmosphere?",
+                a: ["Oxygen", "Carbon dioxide", "Nitrogen"],
+                c: 1,
+                info: "Plants absorb carbon dioxide during photosynthesis."
+            },
+            {
+                q: "Which action helps reduce plastic pollution?",
+                a: ["Using reusable bags", "Using more plastic bags", "Throwing plastic in rivers"],
+                c: 0,
+                info: "Reusable bags help reduce single-use plastic waste."
+            },
+            {
+                q: "What does biodiversity mean?",
+                a: ["Only large animals", "Variety of living things", "Only forest trees"],
+                c: 1,
+                info: "Biodiversity means the variety of life on Earth."
+            },
+            {
+                q: "Which is a renewable energy source?",
+                a: ["Coal", "Petrol", "Solar power"],
+                c: 2,
+                info: "Solar power comes from sunlight."
+            },
+            {
+                q: "What is compost made from?",
+                a: ["Food and plant waste", "Glass bottles", "Metal cans"],
+                c: 0,
+                info: "Compost can be made from suitable organic materials."
+            }
+        ]
+    },
+
+    wildlife: {
+        title: "🐼 Wildlife Explorer",
+        questions: [
+            {
+                q: "What is the national animal of Bhutan?",
+                a: ["Takin", "Tiger", "Red panda"],
+                c: 0,
+                info: "The takin is Bhutan's national animal."
+            },
+            {
+                q: "Which animal is known for its black and white fur?",
+                a: ["Snow leopard", "Giant panda", "Red fox"],
+                c: 1,
+                info: "Giant pandas have distinctive black and white fur."
+            },
+            {
+                q: "What is a habitat?",
+                a: ["An animal's natural home", "A type of food", "A weather condition"],
+                c: 0,
+                info: "A habitat is the natural environment where an organism lives."
+            },
+            {
+                q: "Which animal is a pollinator?",
+                a: ["Bee", "Crocodile", "Shark"],
+                c: 0,
+                info: "Bees transfer pollen between flowers."
+            },
+            {
+                q: "Why are forests important for wildlife?",
+                a: ["They provide habitats", "They remove all water", "They stop all rainfall"],
+                c: 0,
+                info: "Forests provide food, shelter and breeding places."
+            }
+        ]
+    },
+
+    climate: {
+        title: "🌍 Climate Challenge",
+        questions: [
+            {
+                q: "What is climate change?",
+                a: ["A long-term change in climate patterns", "One rainy afternoon", "A change in the time of day"],
+                c: 0,
+                info: "Climate change refers to long-term shifts in temperatures and weather patterns."
+            },
+            {
+                q: "Which gas is a major greenhouse gas?",
+                a: ["Carbon dioxide", "Helium", "Neon"],
+                c: 0,
+                info: "Carbon dioxide traps heat in the atmosphere."
+            },
+            {
+                q: "Which action can save electricity?",
+                a: ["Leaving lights on", "Switching off unused lights", "Keeping every device plugged in"],
+                c: 1,
+                info: "Switching off unused lights helps save electricity."
+            },
+            {
+                q: "Which transport option can reduce emissions?",
+                a: ["Walking for short trips", "Driving alone everywhere", "Using more fuel"],
+                c: 0,
+                info: "Walking produces no direct vehicle emissions."
+            },
+            {
+                q: "What is one way forests help the climate?",
+                a: ["They store carbon", "They create plastic", "They increase rubbish"],
+                c: 0,
+                info: "Trees store carbon as they grow."
+            }
+        ]
+    }
+};
+
+/* CHOICE CHALLENGES */
+
+const choices = {
+    water: {
+        title: "💧 Save the Water",
+        intro: "Make choices that protect our precious water!",
+        questions: [
+            {
+                q: "You are brushing your teeth. What should you do?",
+                a: ["Leave the tap running", "Turn off the tap while brushing", "Use a bucket of water"],
+                c: 1,
+                info: "Turning off the tap prevents unnecessary water waste."
+            },
+            {
+                q: "You notice a leaking tap at school. What should you do?",
+                a: ["Ignore it", "Report it to an adult", "Make it leak more"],
+                c: 1,
+                info: "Reporting leaks helps get them fixed."
+            },
+            {
+                q: "Which is a good way to water plants?",
+                a: ["Water during cooler hours", "Water at the hottest time", "Pour water onto the road"],
+                c: 0,
+                info: "Watering during cooler hours can reduce evaporation."
+            },
+            {
+                q: "What should you do with clean leftover water?",
+                a: ["Waste it", "Use it for suitable plants", "Pour it into a drain every time"],
+                c: 1,
+                info: "Suitable leftover water can sometimes be reused for plants."
+            }
+        ]
+    },
+
+    tree: {
+        title: "🌳 Tree Guardian",
+        intro: "Look after a young tree and help it grow!",
+        questions: [
+            {
+                q: "Your young tree's soil is very dry. What should you do?",
+                a: ["Water it appropriately", "Pull out its roots", "Cover it with plastic waste"],
+                c: 0,
+                info: "Appropriate watering helps young trees establish."
+            },
+            {
+                q: "Someone is leaving rubbish around your tree. What is a good response?",
+                a: ["Add more rubbish", "Help keep the area clean", "Ignore the environment"],
+                c: 1,
+                info: "A clean growing area helps protect plants and wildlife."
+            },
+            {
+                q: "What does a tree need to grow?",
+                a: ["Sunlight, water and nutrients", "Plastic and smoke", "Only stones"],
+                c: 0,
+                info: "Trees need sunlight, water, air and nutrients."
+            },
+            {
+                q: "Why should we protect old trees?",
+                a: ["They support habitats and store carbon", "They have no purpose", "They create plastic"],
+                c: 0,
+                info: "Mature trees provide important habitats and store carbon."
+            }
+        ]
+    },
+
+    city: {
+        title: "🏡 Build a Green City",
+        intro: "Make smart decisions to create a greener community!",
+        questions: [
+            {
+                q: "Choose better transport for your city.",
+                a: ["More safe cycle paths", "More traffic everywhere", "Remove footpaths"],
+                c: 0,
+                info: "Walking and cycling infrastructure supports cleaner transport."
+            },
+            {
+                q: "What should your city do with suitable organic waste?",
+                a: ["Dump it in rivers", "Compost it", "Burn it in the streets"],
+                c: 1,
+                info: "Composting turns suitable organic waste into useful soil material."
+            },
+            {
+                q: "What should you add to city spaces?",
+                a: ["More green spaces", "More rubbish piles", "Fewer trees"],
+                c: 0,
+                info: "Green spaces support wellbeing and urban biodiversity."
+            },
+            {
+                q: "Which energy source is a greener option?",
+                a: ["Solar energy", "Coal", "Diesel"],
+                c: 0,
+                info: "Solar energy is renewable."
+            }
+        ]
+    }
+};
+
+/* SORTING GAMES */
+
+const sortingGames = {
+    waste: {
+        title: "♻️ Waste Sorting",
+        items: [
+            { name: "🍌 Banana peel", answer: "organic" },
+            { name: "📰 Newspaper", answer: "recycle" },
+            { name: "🍾 Glass bottle", answer: "recycle" },
+            { name: "🍂 Dry leaves", answer: "organic" },
+            { name: "🥫 Metal can", answer: "recycle" },
+            { name: "🍎 Apple core", answer: "organic" }
+        ],
+        bins: [
+            { id: "organic", label: "🌱 Organic" },
+            { id: "recycle", label: "♻️ Recyclable" }
+        ]
+    },
+
+    ocean: {
+        title: "🌊 Ocean Protector",
+        items: [
+            { name: "🥤 Plastic bottle", answer: "recycle" },
+            { name: "🥫 Aluminium can", answer: "recycle" },
+            { name: "📰 Paper wrapper", answer: "recycle" },
+            { name: "🍌 Banana peel", answer: "organic" },
+            { name: "🍃 Fallen leaves", answer: "organic" },
+            { name: "🧴 Empty plastic container", answer: "recycle" }
+        ],
+        bins: [
+            { id: "organic", label: "🌱 Organic" },
+            { id: "recycle", label: "♻️ Recyclable" }
+        ]
+    }
+};
+
+/* WORD SCRAMBLE */
+
+const words = [
+    { word: "FOREST", hint: "A large area filled with trees." },
+    { word: "PLANET", hint: "Earth is one of these." },
+    { word: "RECYCLE", hint: "Process materials so they can be used again." },
+    { word: "WILDLIFE", hint: "Animals and plants living in nature." },
+    { word: "CLIMATE", hint: "Long-term weather patterns." },
+    { word: "POLLEN", hint: "A powder transferred between flowers." }
+];
+
+/* MATCHING GAMES */
+
+const pollinatorPairs = [
+    ["🐝", "🌻"],
+    ["🦋", "🌺"],
+    ["🐦", "🌸"],
+    ["🦇", "🌼"]
+];
+
+const energyPairs = [
+    ["☀️", "Solar power"],
+    ["🌬️", "Wind power"],
+    ["💧", "Hydropower"],
+    ["🌋", "Geothermal energy"]
+];
+
+/* MODAL */
+
+function openGame(id) {
+    currentGame = id;
+    points = 0;
+    round = 0;
+    matched = 0;
+    firstCard = null;
+    locked = false;
+
+    $("gameModal").classList.add("show");
+    $("gameModal").setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+
+    $("gameResult").hidden = true;
+    $("gameContent").hidden = false;
+    $("gameScore").textContent = "⭐ 0";
+
+    if (quizzes[id]) {
+        gameData = [...quizzes[id].questions];
+        $("modalTitle").textContent = quizzes[id].title;
+        showQuestion();
+    }
+    else if (choices[id]) {
+        gameData = [...choices[id].questions];
+        $("modalTitle").textContent = choices[id].title;
+        $("gameContent").innerHTML =
+            `<p class="game-intro">${choices[id].intro}</p>`;
+        showQuestion();
+    }
+    else if (sortingGames[id]) {
+        $("modalTitle").textContent = sortingGames[id].title;
+        gameData = [...sortingGames[id].items].sort(() => Math.random() - 0.5);
+        showSortItem();
+    }
+    else if (id === "words") {
+        $("modalTitle").textContent = "🔤 Eco Word Scramble";
+        gameData = [...words].sort(() => Math.random() - 0.5);
+        showWord();
+    }
+    else if (id === "pollinator") {
+        $("modalTitle").textContent = "🐝 Pollinator Match";
+        startMatching(pollinatorPairs, "flower");
+    }
+    else if (id === "energy") {
+        $("modalTitle").textContent = "⚡ Energy Match";
+        startMatching(energyPairs, "energy");
+    }
+    else if (id === "memory") {
+        $("modalTitle").textContent = "🧠 Nature Memory";
+        startMemory();
+    }
+}
+
+/* PROGRESS */
+
+function updateProgress(total) {
+    $("questionCount").textContent =
+        `Challenge ${Math.min(round + 1, total)} of ${total}`;
+
+    $("gameScore").textContent = `⭐ ${points}`;
+
+    $("progressFill").style.width =
+        `${Math.min((round / total) * 100, 100)}%`;
+}
+
+/* QUIZ AND CHOICE ROUNDS */
+
+function showQuestion() {
+    if (round >= gameData.length) {
+        finishGame();
+        return;
+    }
+
+    const item = gameData[round];
+    updateProgress(gameData.length);
+
+    $("gameContent").innerHTML = `
+        <div class="game-question">
+            <span class="question-label">QUESTION ${round + 1}</span>
+            <h3>${item.q}</h3>
+        </div>
+
+        <div class="answer-list">
+            ${item.a.map((answer, i) => `
+                <button class="answer-option" data-answer="${i}">
+                    <span class="answer-letter">${String.fromCharCode(65 + i)}</span>
+                    ${answer}
+                </button>
+            `).join("")}
+        </div>
+
+        <div id="answerFeedback" class="answer-feedback" aria-live="polite"></div>
+    `;
+
+    document.querySelectorAll(".answer-option").forEach(button => {
+        button.addEventListener("click", () => {
+            checkAnswer(Number(button.dataset.answer));
+        });
+    });
+}
+
+function checkAnswer(selected) {
+    const item = gameData[round];
+    const buttons = document.querySelectorAll(".answer-option");
+
+    buttons.forEach(button => button.disabled = true);
+
+    const correct = selected === item.c;
+
+    if (correct) {
+        points += 10;
+        buttons[selected].classList.add("right");
+    } else {
+        buttons[selected].classList.add("wrong");
+        buttons[item.c].classList.add("right");
+    }
+
+    $("gameScore").textContent = `⭐ ${points}`;
+
+    $("answerFeedback").innerHTML = `
+        <strong>${correct ? "🎉 Correct!" : "💡 Not quite!"}</strong>
+        <p>${item.info}</p>
+        <button id="nextQuestion">
+            ${round === gameData.length - 1 ? "See Results →" : "Next Question →"}
+        </button>
+    `;
+
+    $("nextQuestion").addEventListener("click", () => {
+        round++;
+        showQuestion();
+    });
+}
+
+/* WASTE SORTING */
+
+function showSortItem() {
+    if (round >= gameData.length) {
+        finishGame();
+        return;
+    }
+
+    const item = gameData[round];
+    updateProgress(gameData.length);
+
+    $("gameContent").innerHTML = `
+        <p class="game-intro">
+            Choose the correct bin for this item.
+        </p>
+
+        <div class="sort-item">
+            <span>${item.name}</span>
+        </div>
+
+        <div class="bin-list">
+            ${sortingGames[currentGame].bins.map(bin => `
+                <button class="bin-button" data-bin="${bin.id}">
+                    ${bin.label}
+                </button>
+            `).join("")}
+        </div>
+
+        <div id="sortFeedback" class="answer-feedback" aria-live="polite"></div>
+    `;
+
+    document.querySelectorAll(".bin-button").forEach(button => {
+        button.addEventListener("click", () => {
+            const correct = button.dataset.bin === item.answer;
+
+            if (correct) points += 10;
+
+            document.querySelectorAll(".bin-button").forEach(b => {
+                b.disabled = true;
+                if (b.dataset.bin === item.answer) b.classList.add("right");
+            });
+
+            $("gameScore").textContent = `⭐ ${points}`;
+
+            $("sortFeedback").innerHTML = `
+                <strong>${correct ? "🌟 Great sorting!" : "💡 Try to remember that!"}</strong>
+                <p>${item.answer === "organic"
+                    ? "This item belongs with suitable organic waste."
+                    : "This item can go into an appropriate recycling stream."}</p>
+                <button id="nextSort">
+                    ${round === gameData.length - 1 ? "See Results →" : "Next Item →"}
+                </button>
+            `;
+
+            $("nextSort").addEventListener("click", () => {
+                round++;
+                showSortItem();
+            });
+        });
+    });
+}
+
+/* WORD SCRAMBLE */
+
+function showWord() {
+    if (round >= gameData.length) {
+        finishGame();
+        return;
+    }
+
+    const item = gameData[round];
+    const scrambled = item.word.split("").sort(() => Math.random() - 0.5).join("");
+
+    updateProgress(gameData.length);
+
+    $("gameContent").innerHTML = `
+        <p class="game-intro">Unscramble the letters to find the eco word!</p>
+
+        <div class="scramble-word">${scrambled.split("").join(" ")}</div>
+
+        <div class="hint-box">💡 Hint: ${item.hint}</div>
+
+        <input id="wordInput" class="word-input"
+            type="text" placeholder="Type your answer..."
+            autocomplete="off">
+
+        <div id="wordFeedback" class="answer-feedback" aria-live="polite"></div>
+
+        <button id="checkWord">Check Answer →</button>
+    `;
+
+    $("checkWord").addEventListener("click", checkWord);
+
+    $("wordInput").addEventListener("keydown", event => {
+        if (event.key === "Enter") checkWord();
+    });
+
+    $("wordInput").focus();
+}
+
+function checkWord() {
+    const item = gameData[round];
+    const answer = $("wordInput").value.trim().toUpperCase();
+
+    if (answer === item.word) {
+        points += 15;
+        $("gameScore").textContent = `⭐ ${points}`;
+
+        $("wordFeedback").innerHTML = `
+            <strong>🎉 Amazing! That's correct!</strong>
+            <p>${item.word} is the correct word.</p>
+            <button id="nextWord">Next Word →</button>
+        `;
+    } else {
+        $("wordFeedback").innerHTML = `
+            <strong>🤔 Not quite!</strong>
+            <p>Check the letters and try again.</p>
+        `;
+        return;
+    }
+
+    $("checkWord").disabled = true;
+    $("wordInput").disabled = true;
+
+    $("nextWord").addEventListener("click", () => {
+        round++;
+        showWord();
+    });
+}
+
+/* MATCHING GAMES */
+
+function startMatching(pairs, type) {
+    const cards = pairs.flatMap((pair, index) => [
+        { key: index, value: pair[0], side: "picture" },
+        { key: index, value: pair[1], side: "answer" }
+    ]).sort(() => Math.random() - 0.5);
+
+    gameData = cards;
+    matched = 0;
+    firstCard = null;
+    locked = false;
+
+    $("gameContent").innerHTML = `
+        <p class="game-intro">
+            Tap two cards that belong together!
+        </p>
+
+        <div class="match-grid" id="matchGrid">
+            ${cards.map((card, index) => `
+                <button class="match-card" data-index="${index}">
+                    <span>❔</span>
+                </button>
+            `).join("")}
+        </div>
+
+        <div class="answer-feedback" id="matchFeedback"></div>
+    `;
+
+    document.querySelectorAll(".match-card").forEach(card => {
+        card.addEventListener("click", () => {
+            flipMatch(Number(card.dataset.index));
+        });
+    });
+
+    updateProgress(pairs.length);
+}
+
+function flipMatch(index) {
+    if (locked) return;
+
+    const card = gameData[index];
+    const button = document.querySelector(`[data-index="${index}"]`);
+
+    if (button.classList.contains("matched") ||
+        button.classList.contains("flipped")) return;
+
+    button.classList.add("flipped");
+    button.innerHTML = `<span>${card.value}</span>`;
+
+    if (firstCard === null) {
+        firstCard = index;
+        return;
+    }
+
+    const first = gameData[firstCard];
+    locked = true;
+
+    if (first.key === card.key && first.side !== card.side) {
+        const firstButton = document.querySelector(`[data-index="${firstCard}"]`);
+
+        firstButton.classList.add("matched");
+        button.classList.add("matched");
+
+        points += 10;
+        matched++;
+        round = matched;
+
+        $("gameScore").textContent = `⭐ ${points}`;
+        updateProgress(gameData.length / 2);
+
+        firstCard = null;
+        locked = false;
+
+        if (matched === gameData.length / 2) {
+            setTimeout(finishGame, 500);
+        }
+    } else {
+        setTimeout(() => {
+            const firstButton = document.querySelector(`[data-index="${firstCard}"]`);
+
+            firstButton.classList.remove("flipped");
+            firstButton.innerHTML = "<span>❔</span>";
+
+            button.classList.remove("flipped");
+            button.innerHTML = "<span>❔</span>";
+
+            firstCard = null;
+            locked = false;
+        }, 850);
+    }
+}
+
+/* MEMORY GAME */
+
+function startMemory() {
+    const pictures = ["🌳", "🐝", "🌻", "🐼", "🌊", "🦋"];
+    gameData = [...pictures, ...pictures].sort(() => Math.random() - 0.5);
+
+    firstCard = null;
+    locked = false;
+    matched = 0;
+    round = 0;
+
+    $("gameContent").innerHTML = `
+        <p class="game-intro">
+            Find the matching nature pictures. Remember where you saw them!
+        </p>
+
+        <div class="memory-grid">
+            ${gameData.map((emoji, index) => `
+                <button class="memory-card" data-index="${index}">
+                    ❔
+                </button>
+            `).join("")}
+        </div>
+
+        <p class="memory-counter" id="memoryCounter">
+            Matching pairs: 0 / 6
+        </p>
+    `;
+
+    document.querySelectorAll(".memory-card").forEach(card => {
+        card.addEventListener("click", () => {
+            flipMemory(Number(card.dataset.index));
+        });
+    });
+
+    updateProgress(6);
+}
+
+function flipMemory(index) {
+    if (locked) return;
+
+    const button = document.querySelector(
+        `.memory-card[data-index="${index}"]`
+    );
+
+    if (button.classList.contains("matched") ||
+        button.classList.contains("flipped")) return;
+
+    button.classList.add("flipped");
+    button.textContent = gameData[index];
+
+    if (firstCard === null) {
+        firstCard = index;
+        return;
+    }
+
+    const first = firstCard;
+    locked = true;
+
+    const firstButton = document.querySelector(
+        `.memory-card[data-index="${first}"]`
+    );
+
+    if (gameData[first] === gameData[index]) {
+        firstButton.classList.add("matched");
+        button.classList.add("matched");
+
+        matched++;
+        points += 10;
+        round = matched;
+
+        $("memoryCounter").textContent = `Matching pairs: ${matched} / 6`;
+        $("gameScore").textContent = `⭐ ${points}`;
+        updateProgress(6);
+
+        firstCard = null;
+        locked = false;
+
+        if (matched === 6) {
+            setTimeout(finishGame, 500);
+        }
+    } else {
+        setTimeout(() => {
+            firstButton.classList.remove("flipped");
+            firstButton.textContent = "❔";
+
+            button.classList.remove("flipped");
+            button.textContent = "❔";
+
+            firstCard = null;
+            locked = false;
+        }, 900);
+    }
+}
+
+/* FINISH GAME */
+
+function finishGame() {
+    $("gameContent").hidden = true;
+    $("gameResult").hidden = false;
+
+    $("progressFill").style.width = "100%";
+    $("questionCount").textContent = "Completed!";
+
+    $("resultText").textContent =
+        `You earned ${points} points! Keep learning and protecting our planet.`;
+
+    totalScore += points;
+    gamesPlayed++;
+
+    updateStats();
+}
+
+function closeGame() {
+    $("gameModal").classList.remove("show");
+    $("gameModal").setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+}
+
+$("closeModal").addEventListener("click", closeGame);
+
+$("gameModal").addEventListener("click", event => {
+    if (event.target === $("gameModal")) closeGame();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeGame();
+});
+
+$("playAgain").addEventListener("click", () => {
+    openGame(currentGame);
+});
+
+/* OPEN GAME BUTTONS */
+
+document.querySelectorAll("[data-game]").forEach(button => {
+    button.addEventListener("click", () => {
+        openGame(button.dataset.game);
+    });
+});
+
+/* SEARCH AND FILTERS */
+
+let activeFilter = "all";
+
+function filterGames() {
+    const search = $("gameSearch").value.toLowerCase();
+    let visible = 0;
+
+    document.querySelectorAll(".game-card").forEach(card => {
+        const category = card.dataset.category;
+        const name = card.dataset.name;
+        const title = card.querySelector("h3").textContent.toLowerCase();
+
+        const categoryMatch =
+            activeFilter === "all" || category === activeFilter;
+
+        const searchMatch =
+            name.includes(search) || title.includes(search);
+
+        const show = categoryMatch && searchMatch;
+
+        card.hidden = !show;
+        if (show) visible++;
+    });
+
+    $("emptyState").style.display = visible ? "none" : "block";
+}
+
+$("gameSearch").addEventListener("input", filterGames);
+
+document.querySelectorAll(".filter").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelector(".filter.active").classList.remove("active");
+        button.classList.add("active");
+
+        activeFilter = button.dataset.filter;
+        filterGames();
+    });
+});
+
+</script>
+
+</body>
+</html>
